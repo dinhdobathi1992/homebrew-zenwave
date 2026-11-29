@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZenWave — macOS Terminal for Kubernetes, AWS & Coding Agents</title>
-  <meta name="description" content="A fast, isolated macOS Apple Silicon terminal built on Wave Terminal for Kubernetes, AWS SSO, SSH workflows, and 23+ coding agents.">
+  <meta name="description" content="A fast, isolated macOS Apple Silicon terminal built on Wave Terminal for Kubernetes, AWS SSO, SSH, GitHub CI/CD and 23+ coding agents. Local terminals survive restarts and updates.">
   <meta property="og:title" content="ZenWave — macOS Terminal for Kubernetes, AWS & Coding Agents">
-  <meta property="og:description" content="Install ZenWave via Homebrew Cask. Native command cards, AWS/kube context pills, production warnings, and coding-agent visibility.">
+  <meta property="og:description" content="Install ZenWave via Homebrew Cask. Durable terminals, CI/CD pills, Jump Palette, Quick Commands, AWS/kube context pills, production warnings and coding-agent visibility.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wave.zens.vn/">
   <link rel="canonical" href="https://wave.zens.vn/">
@@ -25,9 +25,10 @@
       <a href="#" class="brand">
         <img src="assets/zenwave-icon.svg" alt="ZenWave icon" class="brand-icon" width="28" height="28">
         <span class="brand-name">ZenWave</span>
-        <span class="version-pill" id="nav-version">v0.16.10</span>
+        <span class="version-pill" id="nav-version">v0.17.8</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#whats-new">What's new</a>
         <a href="#features">Features</a>
         <a href="#showcase">Showcase</a>
         <a href="#install">Install</a>
@@ -47,13 +48,13 @@
         <div class="hero-copy reveal">
           <div class="release-badge">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span><strong id="hero-version">v0.16.10</strong> · macOS Apple Silicon · Zero telemetry</span>
+            <span><strong id="hero-version">v0.17.8</strong> · macOS Apple Silicon · Zero telemetry</span>
           </div>
 
           <h1>The macOS terminal engineered for Kubernetes, AWS &amp; coding agents</h1>
           <p class="hero-sub">
-            Keep your shell prompt colors, run commands inside resumable cards with smart table highlighting,
-            isolate AWS and Kubernetes contexts per pane, and track 23+ coding agents without touching stock Wave.
+            Local terminals that survive restarts and updates, CI and CD status in the prompt bar, a Jump Palette
+            across every window, per-pane AWS and Kubernetes contexts, and live tracking of 23+ coding agents.
           </p>
 
           <div class="terminal-widget">
@@ -80,17 +81,17 @@
             <div class="widget-panel" data-install-panel="direct" role="tabpanel" hidden>
               <div class="direct-panel">
                 <div>
-                  <div class="direct-title">Self-signed Universal-ready Apple Silicon archive (<span id="dl-ver-inline">v0.16.10</span>)</div>
+                  <div class="direct-title">Self-signed Universal-ready Apple Silicon archive (<span id="dl-ver-inline">v0.17.8</span>)</div>
                   <div class="direct-note">Verified via SHA-256 checksum and certificate-pinned in-app updates after first launch.</div>
                 </div>
                 <a
                   id="download-btn"
-                  href="https://github.com/dinhdobathi1992/homebrew-zenwave/releases/download/zw-v0.16.10/ZenWave-darwin-arm64-0.16.10.zip"
+                  href="https://github.com/dinhdobathi1992/homebrew-zenwave/releases/download/zw-v0.17.8/ZenWave-darwin-arm64-0.17.8.zip"
                   class="primary-btn"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Download .zip (<span id="download-ver">v0.16.10</span>)
+                  Download .zip (<span id="download-ver">v0.17.8</span>)
                 </a>
               </div>
             </div>
@@ -118,6 +119,184 @@
               class="window-img"
             >
           </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="whats-new" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">What's new · 0.16.11 – 0.17.8</div>
+          <h2>Terminals that outlive the app, and your pipelines in the prompt bar</h2>
+          <p>CI/CD pills, agent cost, rate limits and session history are opt-in in <strong>Settings</strong> and load no code while off.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7 reveal">
+            <div class="bento-preview preview-cards" aria-hidden="true">
+              <div class="cmd-card-mock">
+                <div class="cmd-card-head">
+                  <code>$ terraform apply -auto-approve</code>
+                  <span class="cmd-ok">● still running</span>
+                </div>
+                <div class="cmd-table-row nw-row">
+                  <span class="tok-dim nw-left">17:42</span>
+                  <span class="tok-amber">ZenWave quit</span>
+                  <span class="tok-dim">job manager keeps the shell</span>
+                </div>
+                <div class="cmd-table-row nw-row">
+                  <span class="tok-dim nw-left">17:44</span>
+                  <span class="tok-green">ZenWave 0.17.8 opens</span>
+                  <span class="tok-dim">block reattaches, output intact</span>
+                </div>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.17.0 · Durable local terminals</div>
+              <h3>Quit, update, reopen: your shells are still there</h3>
+              <p>
+                Each local or WSL shell runs under its own job manager, so long builds, <code>kubectl port-forward</code> and
+                agent sessions survive a ZenWave restart or in-app update. On by default (<code>term:durablelocal</code>).
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card span-5 reveal">
+            <div class="bento-preview preview-context" aria-hidden="true">
+              <div class="pill-bar">
+                <span class="ctx-pill ctx-path">~/api ⑂ main</span>
+                <span class="ctx-pill nw-pill-red">✕ CI · failed 3h</span>
+                <span class="ctx-pill nw-pill-green">✓ CD · prod 0.17.6</span>
+              </div>
+              <div class="fold-dock-mock">
+                <span>test · step "go test ./..." failed</span>
+                <span class="fold-shortcut">Re-run failed…</span>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.17.6 – 0.17.7 · CI/CD pills</div>
+              <h3>GitHub Actions status beside your prompt</h3>
+              <p>
+                Pick which workflows count as CI and CD per repo. Click a pill for jobs, the failed step's log and
+                deployments. Re-run and Run workflow use your local <code>gh</code> login, only after a confirm.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4 reveal">
+            <div class="bento-preview" aria-hidden="true">
+              <div class="nw-kbd-row"><kbd>⌘</kbd><kbd>J</kbd><span class="nw-search">prod-deploy</span></div>
+              <div class="nw-list">
+                <div><span class="nw-num">1</span> Needs you · Claude Code waiting</div>
+                <div><span class="nw-num">2</span> infra › prod-deploy › terminal</div>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.17.3 · Jump Palette</div>
+              <h3>Find any tab or block in any window</h3>
+              <p>Searches every window, workspace, tab and block, puts agents that need you on top, with 1–9 quick pick.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4 reveal">
+            <div class="bento-preview" aria-hidden="true">
+              <div class="nw-list">
+                <div><span class="nw-num">▶</span> <code>make plan ENV=staging</code></div>
+                <div><span class="nw-num">▶</span> <code>kubectl rollout status deploy/api</code></div>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.17.1 · Quick Commands</div>
+              <h3>Saved commands, global or per project</h3>
+              <p>In the tab bar, terminal menu and palette, editable in Settings or with <code>wsh qc</code>. Run waits for the production check.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4 reveal">
+            <div class="bento-preview" aria-hidden="true">
+              <div class="nw-kbd-row"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>A</kbd><span class="nw-search">floating shell</span></div>
+              <div class="nw-float">~ $ aws sts get-caller-identity</div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.17.2 · Floating terminal</div>
+              <h3>One shell above every tab</h3>
+              <p>Toggle a durable floating shell per window over the active tab, without changing your layout.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-6 reveal">
+            <div class="bento-preview preview-perf" aria-hidden="true">
+              <div class="perf-row">
+                <div class="perf-top"><span>Claude Code · 5-hour window</span><span class="perf-nums"><strong>62%</strong></span></div>
+                <div class="perf-track"><div class="perf-fill" style="--pct: 62%"></div></div>
+              </div>
+              <div class="perf-row">
+                <div class="perf-top"><span>Codex · weekly window</span><span class="perf-nums"><strong>18%</strong></span></div>
+                <div class="perf-track"><div class="perf-fill perf-fill-cyan" style="--pct: 18%"></div></div>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.16.13 · 0.17.4 · Agent cost &amp; rate limits</div>
+              <h3>See tokens, cost and how close you are to the limit</h3>
+              <p>
+                Cost and token usage for Claude Code, Copilot CLI, Codex, Qwen Code and OpenCode, plus Claude Code and Codex
+                5-hour and weekly windows, read from local data. No network calls.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card span-6 reveal">
+            <div class="bento-preview" aria-hidden="true">
+              <div class="nw-list">
+                <div><span class="sb-pill sb-pill-blue">Claude</span> Fix flaky EKS upgrade test <span class="nw-resume">Resume</span></div>
+                <div><span class="sb-pill sb-pill-green">Codex</span> Rotate token <span class="tok-dim">••••••</span> in CI <span class="nw-resume">Resume</span></div>
+                <div><span class="sb-pill sb-pill-amber">Copilot</span> Add Helm values for staging <span class="nw-resume">Resume</span></div>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.17.5 · 0.16.12 · Agent session history</div>
+              <h3>Resume any past agent session</h3>
+              <p>
+                Lists past Claude Code, Codex and Copilot CLI sessions per folder with one-click Resume. Secrets in titles are
+                masked. Copilot CLI now reports its state through hooks (<code>wsh agent install-hooks</code>).
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card span-6 reveal">
+            <div class="bento-preview preview-ssh" aria-hidden="true">
+              <div class="ssh-chip-row">
+                <span class="ssh-chip"><span class="sb-dot sb-dot-green"></span> Profile · Work</span>
+                <span class="ssh-chip">Import from Chrome · Brave · Edge · Safari</span>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.16.15 – 0.16.16 · Browser profiles</div>
+              <h3>Separate logins in the built-in browser</h3>
+              <p>
+                Named, isolated browser profiles in the Web widget, with on-click import of cookies and logins from
+                Chrome, Brave, Edge and Safari.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card span-6 reveal">
+            <div class="bento-preview" aria-hidden="true">
+              <div class="nw-dialog">
+                <div class="nw-dialog-title">Are you sure you want to quit ZenWave?</div>
+                <div class="tok-dim">Local terminal sessions keep running and reconnect when ZenWave opens again.</div>
+                <div class="nw-dialog-btns"><span>Cancel</span><span class="nw-primary">Quit</span></div>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.16.11 · 0.16.14 · 0.17.8 · Reliability</div>
+              <h3>Long sessions stay lean, updates always install</h3>
+              <p>
+                Memory leaks in long sessions fixed, no stale "shell exited" lines after a clean quit, and in-app updates
+                install on every confirmed quit. GitHub links open in your signed-in system browser.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -172,34 +351,34 @@
               <div class="perf-row">
                 <div class="perf-top">
                   <span>Running App CPU</span>
-                  <span class="perf-nums"><s>28.0%</s> <strong>3.5%</strong></span>
+                  <span class="perf-nums"><s>28.0%</s> <strong>4.0%</strong></span>
                 </div>
-                <div class="perf-track"><div class="perf-fill" style="--pct: 12.5%"></div></div>
+                <div class="perf-track"><div class="perf-fill" style="--pct: 14.3%"></div></div>
               </div>
               <div class="perf-row">
                 <div class="perf-top">
                   <span>Renderer Busy Time</span>
-                  <span class="perf-nums"><s>5.21%</s> <strong>0.46%</strong></span>
+                  <span class="perf-nums"><s>5.21%</s> <strong>0.99%</strong></span>
                 </div>
-                <div class="perf-track"><div class="perf-fill" style="--pct: 8.8%"></div></div>
+                <div class="perf-track"><div class="perf-fill" style="--pct: 19%"></div></div>
               </div>
               <div class="perf-row">
                 <div class="perf-top">
                   <span>Entry JS Bundle</span>
-                  <span class="perf-nums"><s>5.1 MiB</s> <strong>3.13 MiB</strong></span>
+                  <span class="perf-nums"><s>5.1 MiB</s> <strong>3.22 MiB</strong></span>
                 </div>
-                <div class="perf-track"><div class="perf-fill perf-fill-violet" style="--pct: 61%"></div></div>
+                <div class="perf-track"><div class="perf-fill perf-fill-violet" style="--pct: 63%"></div></div>
               </div>
               <div class="perf-row">
                 <div class="perf-top">
                   <span>Command Latency</span>
-                  <span class="perf-nums"><s>12.8 ms</s> <strong>10.9 ms</strong></span>
+                  <span class="perf-nums"><s>12.8 ms</s> <strong>11.4 ms</strong></span>
                 </div>
-                <div class="perf-track"><div class="perf-fill perf-fill-cyan" style="--pct: 85%"></div></div>
+                <div class="perf-track"><div class="perf-fill perf-fill-cyan" style="--pct: 89%"></div></div>
               </div>
             </div>
             <div class="bento-body">
-              <div class="bento-meta">Verified 0.16.10 Perf Gate · 13/13 Pass</div>
+              <div class="bento-meta">Verified 0.17.8 Perf Gate · 13/13 Pass</div>
               <h3>Fast Under Heavy Output</h3>
               <p>
                 Batched PTY frames, background-tab WebGL disposal, lazy views, zero-reencode local Go RPCs, and forkless ASCII+SGR prompts.
@@ -407,7 +586,8 @@ brew install --cask dinhdobathi1992/zenwave/zenwave</code></pre>
             <h3>Update inside the app</h3>
             <p>
               ZenWave checks GitHub Releases automatically, verifies <code>SHA256SUMS</code> and its pinned signing leaf certificate,
-              clears quarantine on the new bundle, and swaps cleanly on restart.
+              clears quarantine on the new bundle, and swaps cleanly on restart. Your local terminals keep running
+              through the update and reconnect when ZenWave reopens.
             </p>
           </div>
         </div>
