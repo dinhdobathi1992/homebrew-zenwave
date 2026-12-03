@@ -213,7 +213,9 @@ code {
 }
 
 .hero h1 {
-  margin: 0 0 18px;
+  /* background-clip: text paints only inside the box, so the padding keeps the last line's descenders (g, p) from being cut */
+  margin: 0 0 6px;
+  padding-bottom: 0.2em;
   font-size: clamp(2.25rem, 4.9vw, 3.65rem);
   font-weight: 800;
   line-height: 1.08;
