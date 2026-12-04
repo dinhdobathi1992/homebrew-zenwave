@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0.17.9">
+  <link rel="stylesheet" href="styles.css?v=0.18.0">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -25,7 +25,7 @@
       <a href="#" class="brand">
         <img src="assets/zenwave-icon.svg" alt="ZenWave icon" class="brand-icon" width="28" height="28">
         <span class="brand-name">ZenWave</span>
-        <span class="version-pill" id="nav-version">v0.17.8</span>
+        <span class="version-pill" id="nav-version">v0.18.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#whats-new">What's new</a>
@@ -48,7 +48,7 @@
         <div class="hero-copy reveal">
           <div class="release-badge">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span><strong id="hero-version">v0.17.8</strong> · macOS Apple Silicon · Zero telemetry</span>
+            <span><strong id="hero-version">v0.18.0</strong> · macOS Apple Silicon · Zero telemetry</span>
           </div>
 
           <h1>The macOS terminal engineered for Kubernetes, AWS &amp; coding agents</h1>
@@ -81,17 +81,17 @@
             <div class="widget-panel" data-install-panel="direct" role="tabpanel" hidden>
               <div class="direct-panel">
                 <div>
-                  <div class="direct-title">Self-signed Universal-ready Apple Silicon archive (<span id="dl-ver-inline">v0.17.8</span>)</div>
+                  <div class="direct-title">Self-signed Universal-ready Apple Silicon archive (<span id="dl-ver-inline">v0.18.0</span>)</div>
                   <div class="direct-note">Verified via SHA-256 checksum and certificate-pinned in-app updates after first launch.</div>
                 </div>
                 <a
                   id="download-btn"
-                  href="https://github.com/dinhdobathi1992/homebrew-zenwave/releases/download/zw-v0.17.8/ZenWave-darwin-arm64-0.17.8.zip"
+                  href="https://github.com/dinhdobathi1992/homebrew-zenwave/releases/download/zw-v0.18.0/ZenWave-darwin-arm64-0.18.0.zip"
                   class="primary-btn"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Download .zip (<span id="download-ver">v0.17.8</span>)
+                  Download .zip (<span id="download-ver">v0.18.0</span>)
                 </a>
               </div>
             </div>
@@ -126,12 +126,51 @@
     <section id="whats-new" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-kicker">What's new · 0.16.11 – 0.17.8</div>
+          <div class="section-kicker">What's new · 0.16.11 – 0.18.0</div>
           <h2>Terminals that outlive the app, and your pipelines in the prompt bar</h2>
-          <p>CI/CD pills, agent cost, rate limits and session history are opt-in in <strong>Settings</strong> and load no code while off.</p>
+          <p>Projects, CI/CD pills, the floating terminal, agent cost, rate limits and session history are opt-in in <strong>Settings</strong> and load no code while off.</p>
         </div>
 
         <div class="bento-grid">
+          <article class="bento-card span-7 reveal">
+            <div class="bento-preview" aria-hidden="true">
+              <div class="nw-kbd-row"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>E</kbd><span class="nw-search">Projects</span></div>
+              <div class="nw-list">
+                <div><span class="sb-branch">⑂</span> api · main <span class="tok-dim">clean</span></div>
+                <div><span class="sb-branch">⑂</span> api · fix-eks <span class="tok-amber">3 changed</span> <span class="sb-dot sb-dot-green"></span> <span class="tok-dim">Claude</span></div>
+                <div><span class="nw-num">+</span> New worktree… <span class="tok-dim">branch, terminal, agent</span></div>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.18.0 · Projects &amp; worktrees</div>
+              <h3>Every repo and worktree in one rail</h3>
+              <p>
+                Lists your git repos and their worktrees with branch, changed files and a dot where an agent is running.
+                <strong>New worktree…</strong> creates the branch and opens a terminal in it, optionally starting Claude, agy or Codex.
+                <strong>Clean up…</strong> offers only merged worktrees with no work of their own, nothing ticked, never forced.
+                Opt-in: Settings → Features → Projects.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card span-5 reveal">
+            <div class="bento-preview" aria-hidden="true">
+              <div class="nw-list">
+                <div><span class="nw-num">✓</span> Floating terminal off by default</div>
+                <div><span class="nw-num">✓</span> Closing a terminal hangs up <code>tail -f</code></div>
+                <div><span class="nw-num">✓</span> Broken <code>settings.json</code> keeps last good</div>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-meta">0.18.0 · Read before upgrading</div>
+              <h3>Safer defaults</h3>
+              <p>
+                New features start off. Closing a durable terminal hangs up what runs in it, like a normal window
+                (<code>nohup</code> and <code>disown</code> survive). A floating shell still running from 0.17.x is kept.
+              </p>
+            </div>
+          </article>
+
           <article class="bento-card span-7 reveal">
             <div class="bento-preview preview-cards" aria-hidden="true">
               <div class="cmd-card-mock">
@@ -146,7 +185,7 @@
                 </div>
                 <div class="cmd-table-row nw-row">
                   <span class="tok-dim nw-left">17:44</span>
-                  <span class="tok-green">ZenWave 0.17.8 opens</span>
+                  <span class="tok-green">ZenWave 0.18.0 opens</span>
                   <span class="tok-dim">block reattaches, output intact</span>
                 </div>
               </div>
@@ -220,7 +259,7 @@
             <div class="bento-body">
               <div class="bento-meta">0.17.2 · Floating terminal</div>
               <h3>One shell above every tab</h3>
-              <p>Toggle a durable floating shell per window over the active tab, without changing your layout.</p>
+              <p>Toggle a durable floating shell per window over the active tab, without changing your layout. Opt-in since 0.18.0.</p>
             </div>
           </article>
 
@@ -351,34 +390,34 @@
               <div class="perf-row">
                 <div class="perf-top">
                   <span>Running App CPU</span>
-                  <span class="perf-nums"><s>28.0%</s> <strong>4.0%</strong></span>
+                  <span class="perf-nums"><s>28.0%</s> <strong>4.4%</strong></span>
                 </div>
-                <div class="perf-track"><div class="perf-fill" style="--pct: 14.3%"></div></div>
+                <div class="perf-track"><div class="perf-fill" style="--pct: 15.7%"></div></div>
               </div>
               <div class="perf-row">
                 <div class="perf-top">
                   <span>Renderer Busy Time</span>
-                  <span class="perf-nums"><s>5.21%</s> <strong>0.99%</strong></span>
+                  <span class="perf-nums"><s>5.21%</s> <strong>0.74%</strong></span>
                 </div>
-                <div class="perf-track"><div class="perf-fill" style="--pct: 19%"></div></div>
+                <div class="perf-track"><div class="perf-fill" style="--pct: 14.2%"></div></div>
               </div>
               <div class="perf-row">
                 <div class="perf-top">
                   <span>Entry JS Bundle</span>
-                  <span class="perf-nums"><s>5.1 MiB</s> <strong>3.22 MiB</strong></span>
+                  <span class="perf-nums"><s>5.1 MiB</s> <strong>3.24 MiB</strong></span>
                 </div>
                 <div class="perf-track"><div class="perf-fill perf-fill-violet" style="--pct: 63%"></div></div>
               </div>
               <div class="perf-row">
                 <div class="perf-top">
                   <span>Command Latency</span>
-                  <span class="perf-nums"><s>12.8 ms</s> <strong>11.4 ms</strong></span>
+                  <span class="perf-nums"><s>12.8 ms</s> <strong>3.8 ms</strong></span>
                 </div>
-                <div class="perf-track"><div class="perf-fill perf-fill-cyan" style="--pct: 89%"></div></div>
+                <div class="perf-track"><div class="perf-fill perf-fill-cyan" style="--pct: 29.7%"></div></div>
               </div>
             </div>
             <div class="bento-body">
-              <div class="bento-meta">Verified 0.17.8 Perf Gate · 13/13 Pass</div>
+              <div class="bento-meta">Verified 0.18.0 Perf Gate · 13/13 Pass</div>
               <h3>Fast Under Heavy Output</h3>
               <p>
                 Batched PTY frames, background-tab WebGL disposal, lazy views, zero-reencode local Go RPCs, and forkless ASCII+SGR prompts.
@@ -619,6 +658,6 @@ brew install --cask dinhdobathi1992/zenwave/zenwave</code></pre>
     </div>
   </div>
 
-  <script src="app.js?v=0.17.9"></script>
+  <script src="app.js?v=0.18.0"></script>
 </body>
 </html>
