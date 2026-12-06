@@ -1,8 +1,8 @@
 cask "zenwave" do
   arch arm: "arm64"
 
-  version "0.18.7"
-  sha256 "e700a7a3c8952cd3c2e98152e77476c251d32e75d5b4d80311cade13000c9990"
+  version "0.18.8"
+  sha256 "b3f42a30ad400e6726ef93301a5c85e4db5ca9395096e31f0d0c664c2d009f67"
 
   url "https://github.com/dinhdobathi1992/homebrew-zenwave/releases/download/zw-v#{version}/ZenWave-darwin-#{arch}-#{version}.zip"
   name "ZenWave"
