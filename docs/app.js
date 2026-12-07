@@ -7,22 +7,35 @@
   const installPanels = document.querySelectorAll("[data-install-panel]");
   const heroCopyBtn = document.getElementById("hero-copy-btn");
 
+  function selectInstallTab(target) {
+    for (const t of installTabs) {
+      const active = t.getAttribute("data-install-tab") === target;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    }
+    for (const p of installPanels) {
+      const show = p.getAttribute("data-install-panel") === target;
+      p.hidden = !show;
+      p.classList.toggle("is-active", show);
+    }
+    if (heroCopyBtn) {
+      const copyTarget = target === "install" ? "install-cmd" : target === "brew" ? "brew-cmd" : null;
+      heroCopyBtn.hidden = !copyTarget;
+      if (copyTarget) {
+        heroCopyBtn.setAttribute("data-copy-target", copyTarget);
+      }
+    }
+  }
+
   for (const tab of installTabs) {
     tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-install-tab");
-      for (const t of installTabs) {
-        const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", active ? "true" : "false");
-      }
-      for (const p of installPanels) {
-        const show = p.getAttribute("data-install-panel") === target;
-        p.hidden = !show;
-        p.classList.toggle("is-active", show);
-      }
-      if (heroCopyBtn) {
-        heroCopyBtn.hidden = target !== "brew";
-      }
+      selectInstallTab(tab.getAttribute("data-install-tab"));
+    });
+  }
+
+  for (const link of document.querySelectorAll("[data-switch-install-tab]")) {
+    link.addEventListener("click", () => {
+      selectInstallTab(link.getAttribute("data-switch-install-tab"));
     });
   }
 

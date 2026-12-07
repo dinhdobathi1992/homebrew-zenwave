@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZenWave — macOS Terminal for Kubernetes, AWS & Coding Agents</title>
-  <meta name="description" content="A fast, isolated macOS Apple Silicon terminal built on Wave Terminal for Kubernetes, AWS SSO, SSH, GitHub CI/CD and 23+ coding agents. Local terminals survive restarts and updates.">
-  <meta property="og:title" content="ZenWave — macOS Terminal for Kubernetes, AWS & Coding Agents">
-  <meta property="og:description" content="Install ZenWave via Homebrew Cask. Durable terminals, CI/CD pills, Jump Palette, Quick Commands, AWS/kube context pills, production warnings and coding-agent visibility.">
+  <title>ZenWave — macOS &amp; Linux Terminal for Kubernetes, AWS &amp; Coding Agents</title>
+  <meta name="description" content="A fast, isolated terminal for macOS Apple Silicon and Linux (x64/arm64) built on Wave Terminal for Kubernetes, AWS SSO, SSH, GitHub CI/CD and 23+ coding agents. Local terminals survive restarts and updates.">
+  <meta property="og:title" content="ZenWave — macOS &amp; Linux Terminal for Kubernetes, AWS &amp; Coding Agents">
+  <meta property="og:description" content="Install ZenWave on macOS and Linux with one command or Homebrew Cask. Durable terminals, CI/CD pills, Jump Palette, Quick Commands, AWS/kube context pills, production warnings and coding-agent visibility.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wave.zens.vn/">
   <link rel="canonical" href="https://wave.zens.vn/">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0.18.4">
+  <link rel="stylesheet" href="styles.css?v=0.19.0">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -48,30 +48,39 @@
         <div class="hero-copy reveal">
           <div class="release-badge">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span><strong id="hero-version">v0.18.4</strong> · macOS Apple Silicon · Zero telemetry</span>
+            <span><strong id="hero-version">v0.18.4</strong> · macOS &amp; Linux · Zero telemetry</span>
           </div>
 
-          <h1>The macOS terminal engineered for Kubernetes, AWS &amp; coding agents</h1>
+          <h1>The terminal engineered for Kubernetes, AWS &amp; coding agents</h1>
           <p class="hero-sub">
             Local terminals that survive restarts and updates, CI and CD status in the prompt bar, a Jump Palette
             across every window, per-pane AWS and Kubernetes contexts, and live tracking of 23+ coding agents.
           </p>
 
-          <div class="terminal-widget">
+          <div class="terminal-widget" data-zw-install-block>
             <div class="terminal-topbar">
               <div class="traffic-lights" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
               <div class="widget-tabs" role="tablist" aria-label="Install method">
-                <button type="button" class="widget-tab is-active" role="tab" aria-selected="true" data-install-tab="brew">Homebrew Cask</button>
+                <button type="button" class="widget-tab is-active" role="tab" aria-selected="true" data-install-tab="install">Install script</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" data-install-tab="brew">Homebrew Cask</button>
                 <button type="button" class="widget-tab" role="tab" aria-selected="false" data-install-tab="direct">Direct Download</button>
               </div>
-              <button type="button" class="copy-btn" data-copy-target="brew-cmd" id="hero-copy-btn">
+              <button type="button" class="copy-btn" data-copy-target="install-cmd" id="hero-copy-btn">
                 <span class="copy-label">Copy</span>
               </button>
             </div>
 
-            <div class="widget-panel is-active" data-install-panel="brew" role="tabpanel">
+            <div class="widget-panel is-active" data-install-panel="install" role="tabpanel">
+              <pre><code id="install-cmd"><span class="cmd-prompt">$</span> curl -fsSL https://wave.zens.vn/install.sh | bash</code></pre>
+              <div class="install-meta">
+                <span>Works on macOS (Apple Silicon) and Linux (x64 and arm64: deb, rpm or tar.gz)</span>
+                <span class="install-alt">Or on macOS via <button type="button" class="inline-tab-link" data-switch-install-tab="brew">Homebrew Cask</button></span>
+              </div>
+            </div>
+
+            <div class="widget-panel" data-install-panel="brew" role="tabpanel" hidden>
               <pre><code id="brew-cmd"><span class="cmd-prompt">$</span> brew tap dinhdobathi1992/zenwave
 <span class="cmd-prompt">$</span> brew trust dinhdobathi1992/zenwave
 <span class="cmd-prompt">$</span> brew install --cask dinhdobathi1992/zenwave/zenwave
@@ -81,8 +90,8 @@
             <div class="widget-panel" data-install-panel="direct" role="tabpanel" hidden>
               <div class="direct-panel">
                 <div>
-                  <div class="direct-title">Self-signed Universal-ready Apple Silicon archive (<span id="dl-ver-inline">v0.18.4</span>)</div>
-                  <div class="direct-note">Verified via SHA-256 checksum and certificate-pinned in-app updates after first launch.</div>
+                  <div class="direct-title">macOS Apple Silicon zip &amp; Linux deb / rpm / tar.gz (<span id="dl-ver-inline">v0.18.4</span>)</div>
+                  <div class="direct-note">Verified via SHA-256 checksum; certificate-pinned in-app updates on macOS.</div>
                 </div>
                 <a
                   id="download-btn"
@@ -592,14 +601,32 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="section-kicker">Getting Started</div>
-          <h2>Three steps from tap to automatic in-app updates</h2>
-          <p>Signed consistently with <code>ZenWave Local Signing</code> so updates verify and clear quarantine for you.</p>
+          <h2>Install in one command on macOS or Linux</h2>
+          <p>Downloads the right package for your machine, verifies its <code>SHA256SUMS</code> digest, and keeps your settings intact on updates.</p>
+        </div>
+
+        <div class="install-banner reveal">
+          <div class="install-banner-head">
+            <div>
+              <h3>Quick install</h3>
+              <p class="install-banner-sub">Works on macOS (Apple Silicon) and Linux (x64 and arm64: deb, rpm or tar.gz)</p>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="section-install-cmd">
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <div class="mini-code install-banner-code">
+            <pre><code id="section-install-cmd"><span class="cmd-prompt">$</span> curl -fsSL https://wave.zens.vn/install.sh | bash</code></pre>
+          </div>
+          <p class="install-banner-note">
+            On macOS you can also install via Homebrew below; on Linux re-run the same command to update (or pass <code>--user</code> for a rootless <code>tar.gz</code> install).
+          </p>
         </div>
 
         <div class="timeline">
           <div class="step-card reveal">
             <div class="step-num">01</div>
-            <h3>Install via Homebrew</h3>
+            <h3>Homebrew alternative (macOS)</h3>
             <p>Tap, trust the third-party tap, and install on macOS Apple Silicon:</p>
             <div class="mini-code">
               <pre><code id="step1-cmd">brew tap dinhdobathi1992/zenwave
@@ -611,8 +638,8 @@ brew install --cask dinhdobathi1992/zenwave/zenwave</code></pre>
 
           <div class="step-card reveal">
             <div class="step-num">02</div>
-            <h3>Clear quarantine once</h3>
-            <p>Releases are self-signed (not notarized), so run once after your first install:</p>
+            <h3>Clear quarantine once (macOS)</h3>
+            <p>Releases are self-signed (not notarized), so run once after a Homebrew install:</p>
             <div class="mini-code">
               <pre><code id="step2-cmd">xattr -dr com.apple.quarantine /Applications/ZenWave.app</code></pre>
               <button type="button" class="copy-btn small" data-copy-target="step2-cmd"><span class="copy-label">Copy</span></button>
@@ -622,11 +649,9 @@ brew install --cask dinhdobathi1992/zenwave/zenwave</code></pre>
 
           <div class="step-card reveal">
             <div class="step-num">03</div>
-            <h3>Update inside the app</h3>
+            <h3>Stay up to date</h3>
             <p>
-              ZenWave checks GitHub Releases automatically, verifies <code>SHA256SUMS</code> and its pinned signing leaf certificate,
-              clears quarantine on the new bundle, and swaps cleanly on restart. Your local terminals keep running
-              through the update and reconnect when ZenWave reopens.
+              ZenWave checks GitHub Releases automatically and verifies <code>SHA256SUMS</code>. On macOS it checks the pinned signing certificate and swaps cleanly on restart while local terminals stay running; on Linux it shows the one-line update command with a Copy button.
             </p>
           </div>
         </div>
@@ -658,6 +683,6 @@ brew install --cask dinhdobathi1992/zenwave/zenwave</code></pre>
     </div>
   </div>
 
-  <script src="app.js?v=0.18.4"></script>
+  <script src="app.js?v=0.19.0"></script>
 </body>
 </html>
